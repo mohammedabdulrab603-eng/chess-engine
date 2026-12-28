@@ -70,7 +70,25 @@ mockMvc.perform(get("/api/chess/status"))
 
 A direct controller test passing does not prove that Spring registered the URL correctly. The integration test checks that additional behavior.
 
-Final test run reported 3 tests, 0 failures, 0 errors and 0 skipped.
+Initial test run reported 3 tests, 0 failures, 0 errors and 0 skipped.
+
+### 6. Chess domain modelling (evening session)
+
+- A chess piece has a color and type. A board owns the coordinates; duplicating coordinates inside pieces can produce inconsistent state.
+- A standalone enum restricts valid non-null values to named constants. Java enums can be compared with `==`. Enum references may be reassigned unless declared final, and can be null.
+- Public enum names must match their filename exactly. PascalCase names (`PieceType`) and uppercase constants (`KNIGHT`) are conventions. Java is case-sensitive.
+- `private` restricts field access; `protected` allows package access and eligible subclass access; `final` prevents reassignment. The Piece fields are private final and have no setters. No null validation has been implemented yet.
+- Constructors have the class name, explicitly typed parameters, and no return type (not even void). `this.color = color` assigns the parameter to the field.
+- Getters retrieve stored state, take no arguments here, and return the field's actual enum type, not String or void.
+- Plain Java domain objects do not need Spring beans, `@SpringBootTest`, or `@Autowired`. Create them with `new`.
+
+### 7. Piece unit testing and Git
+
+- AAA pattern: Arrange an object, Act by invoking its getter, Assert with `assertEquals(expected, actual)`.
+- Compare like types: `PieceType.BISHOP` against the returned PieceType, not the entire Piece object.
+- The learner corrected nested enum declarations, constructor syntax, getter signatures, the second assertion and accidental symbol renaming in VS Code (exact cause uncertain).
+- The first piece test was demonstrated, and the learner implemented the second with feedback. The learner independently staged and committed the four model/test files.
+- Last reported local run: 28 December 2026, 22:07:35 IST, 5 tests, 0 failures, 0 errors, 0 skipped, BUILD SUCCESS in 6.096 s. Commit `cf91c3c` independently verified on GitHub main before documentation updates.
 
 ### Revision questions for the next session
 
@@ -81,6 +99,10 @@ Final test run reported 3 tests, 0 failures, 0 errors and 0 skipped.
 5. Why did the browser return 404 even though the server was running?
 6. What is the difference between the unit test and the MockMvc integration test?
 7. What happens if the URL or the expected response text in the integration test is wrong?
+8. Can an enum variable be reassigned? How does final change that?
+9. Why are coordinates stored by the board rather than the piece?
+10. Why do getters have no parameters, and what should their return type be?
+11. Why can PieceTest run without the Spring context? Explain Arrange, Act, Assert.
 
 ### Learning approach
 
