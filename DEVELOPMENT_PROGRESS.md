@@ -19,13 +19,20 @@ Started: 28 December 2026.
 - [x] Write and pass a MockMvc integration test.
 - [x] Commit and push the status endpoint and tests.
 - [x] Document the project's current state and learning progress.
+- [x] Implement standalone Color and PieceType enums in model package.
+- [x] Implement Piece with private final enum fields, constructor and getters.
+- [x] Write two Piece unit tests and pass all five tests.
+- [x] Commit and push the piece model; remote source verified.
+- [x] Update roadmap and checklist.
 
 ### Verified checkpoint
 
 - Branch: `main`.
 - Initial commit: `bcef17a` — chore: initialize Spring Boot chess engine project
 - First feature commit: `bd9c0fe` — feat: add chess status endpoint with automated tests
-- Last reported local test run: 28 December 2026, 20:21 IST; 3 tests run, 0 failures, 0 errors, 0 skipped.
+- Piece-model commit: `cf91c3c` — feat:create piece and piecetype (verified on GitHub main).
+- Last reported local test run: 28 December 2026, 22:07:35 IST; 5 tests run, 0 failures, 0 errors, 0 skipped; BUILD SUCCESS in 6.096 s.
+- Original Day 1 foundation completed; piece/color part of Day 2 completed ahead of schedule. Coordinates and board remain unfinished.
 - Endpoint: `GET http://localhost:8080/api/chess/status`
 - Response: `Chess engine is running!`
 
@@ -38,6 +45,10 @@ src/
       ChessEngineApplication.java
       controller/
         ChessController.java
+      model/
+        Color.java
+        PieceType.java
+        Piece.java
     resources/
       application.properties
   test/
@@ -45,6 +56,8 @@ src/
       ChessEngineApplicationTests.java
       ChessControllerTest.java
       ChessControllerIntegrationTest.java
+      model/
+        PieceTest.java
 pom.xml
 mvnw
 mvnw.cmd
@@ -52,18 +65,19 @@ mvnw.cmd
 
 ## Day 2 — next session
 
-Start the actual chess domain model. No chess model has been implemented yet.
+Continue the chess model. Piece, Color and PieceType already exist and are tested; do not rebuild them. No Square, Board, move logic, or game API exists yet.
 
-1. Briefly revise today's concepts without rereading the entire theory.
-2. Discuss how to represent a chessboard, pieces, colors and empty squares in Java.
-3. Ask the learner to propose the model before giving an implementation. Candidate design choices include a two-dimensional board representation and enums for piece type and color.
-4. Agree on a coordinate convention and model structure before coding.
-5. Implement and test the standard starting position. Verify board dimensions, 32 pieces, both colors, king and queen positions, and empty middle ranks.
-6. Run `.\mvnw.cmd test` and commit the working milestone.
+1. Briefly revise enums, constructor/getters and AAA unit testing.
+2. Agree on coordinate convention: proposed row 0 = rank 8, column 0 = file a; white moves toward decreasing row. Ask the learner how to map a square to array indices and how to handle an empty square.
+3. Decide whether to use a Square value or direct row/column indices, then implement and test the agreed representation.
+4. Start Board and its encapsulated 8×8 array if time permits. Implement standard starting position, verify 32 pieces, both colors, king/queen placement and empty middle ranks.
+5. Run `.\mvnw.cmd test` and commit meaningful milestones. Do not mark Day 2 coordinate work or Day 3 board work complete before testing.
 
 Use plain Java for the chess rules/domain layer so it can be tested independently of Spring. Introduce Spring services, dependency injection, request/response objects and more HTTP endpoints when the model needs them.
 
 ## Subsequent milestones (provisional)
+
+MVP public deployment target: 27 January 2027. See CHESS_ENGINE_MASTER_PLAN.md and CHESS_ENGINE_DAILY_CHECKLIST.md. The actual implementation and test evidence take precedence over the schedule.
 
 | Phase | Goal | Development concepts |
 | --- | --- | --- |
