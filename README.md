@@ -4,7 +4,7 @@ An original chess engine and playable chess application being developed from scr
 
 ## Current status
 
-Early development. The Spring Boot application runs, exposes a status endpoint and has automated tests. Chess rules, gameplay and the computer opponent are not implemented yet.
+Early development. The Spring Boot application runs, exposes a status endpoint and has an immutable chess piece model with color and type enums. Automated tests cover the endpoint and piece model. Chess rules, gameplay and the computer opponent are not implemented yet.
 
 ## Technology
 
@@ -48,22 +48,25 @@ To stop the server, press Ctrl+C.
 
 On Linux/macOS use `./mvnw test`.
 
-The initial three tests cover the application context, the controller's return value and the HTTP endpoint.
+Five tests cover the application context, controller return value, HTTP endpoint, and piece color and type. All five passed in the latest reported local run on 28 December 2026.
 
 ## Roadmap
 
 - [x] Initialize Spring Boot project and Git repository.
 - [x] Add a status REST endpoint and automated tests.
-- [ ] Model chess pieces, board and starting position.
+- [x] Model chess pieces and colors.
+- [ ] Model coordinates, board and starting position.
 - [ ] Implement moves, legal move validation and game rules.
 - [ ] Expose game operations through REST APIs.
 - [ ] Implement position evaluation and a basic search-based computer opponent.
 - [ ] Build a playable web interface.
 - [ ] Improve engine strength, testing and deployment.
 
-Later product features will be chosen after the core game works.
+MVP target: January 27, 2027. The date is a planning target, not a release guarantee. Later product features will be chosen after the core game works.
 
 ## Project documentation
 
 - [Development progress](DEVELOPMENT_PROGRESS.md) — milestones and the next task.
 - [Learning log](LEARNING_LOG.md) — concepts, mistakes and revision questions.
+- [Master development plan](CHESS_ENGINE_MASTER_PLAN.md) — architecture, daily roadmap and AI handover.
+- [Daily checklist](CHESS_ENGINE_DAILY_CHECKLIST.md) — milestone tracking.
