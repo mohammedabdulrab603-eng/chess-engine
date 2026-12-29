@@ -32,7 +32,7 @@ Started: 28 December 2026.
 - First feature commit: `bd9c0fe` — feat: add chess status endpoint with automated tests
 - Piece-model commit: `cf91c3c` — feat:create piece and piecetype (verified on GitHub main).
 - Last reported local test run: 28 December 2026, 22:07:35 IST; 5 tests run, 0 failures, 0 errors, 0 skipped; BUILD SUCCESS in 6.096 s.
-- Original Day 1 foundation completed; piece/color part of Day 2 completed ahead of schedule. Coordinates and board remain unfinished.
+- Original Day 1 foundation completed; piece/color part of Day 2 completed ahead of schedule. At the end of Day 1, coordinates and board were unfinished.
 - Endpoint: `GET http://localhost:8080/api/chess/status`
 - Response: `Chess engine is running!`
 
@@ -63,17 +63,31 @@ mvnw
 mvnw.cmd
 ```
 
-## Day 2 — next session
+## Day 2 — completed, 29 December 2026
 
-Continue the chess model. Piece, Color and PieceType already exist and are tested; do not rebuild them. No Square, Board, move logic, or game API exists yet.
+- [x] Agree coordinate convention: row 0 = rank 8, col 0 = file a, white moves toward smaller row index.
+- [x] Board: private final Piece[][], empty public constructor, getPiece(), setPiece(), isValidSquare().
+- [x] Six tests: empty, set, remove, replace, valid and invalid square.
+- [x] Flatten nested project directory, preserving .git and source; verify build. Resolved stale VS Code tabs that recreated an identical BoardTest in the old location.
+- [x] Implement clearBoard() and initializeStartingPosition(): reset before placing all 32 pieces using one loop and shared PieceType back-rank sequence.
+- [x] Five tests: all 16 pawns, both back ranks, 32 empty middle squares, clear, reinitialize after c2–c4.
+- [x] All 16 tests passed in learner-provided Maven output; feature commits pushed/verified.
+- [x] Update documentation and AI handover.
 
-1. Briefly revise enums, constructor/getters and AAA unit testing.
-2. Agree on coordinate convention: proposed row 0 = rank 8, column 0 = file a; white moves toward decreasing row. Ask the learner how to map a square to array indices and how to handle an empty square.
-3. Decide whether to use a Square value or direct row/column indices, then implement and test the agreed representation.
-4. Start Board and its encapsulated 8×8 array if time permits. Implement standard starting position, verify 32 pieces, both colors, king/queen placement and empty middle ranks.
-5. Run `.\mvnw.cmd test` and commit meaningful milestones. Do not mark Day 2 coordinate work or Day 3 board work complete before testing.
+### Current checkpoint
+- Board model commit: `fc738ee`.
+- Initialization/reset commit: `e5402d1`, verified on GitHub main.
+- Latest learner-reported test run: 29 Dec 2026, 22:17:07 IST; 16 tests, 0 failures, 0 errors, 0 skipped; BUILD SUCCESS, 5.369 s. Assistant inspected remote commit, not an independent test run.
+- Board.java and BoardTest.java added in model packages (main and test respectively). Current local root is C:\Users\admin\Development\chess-engine; no inner chess-engine folder. No Square, Move, GameState, or chess rule logic yet.
+- Session duration not measured. Learner independently wrote core Board logic/test attempts, corrected issues with targeted hints and resolved failing back-rank assertion; Git workflow performed independently.
 
-Use plain Java for the chess rules/domain layer so it can be tested independently of Spring. Introduce Spring services, dependency injection, request/response objects and more HTTP endpoints when the model needs them.
+## Day 3 — next session, Dec 30
+1. Save/close stale tabs if any; run `git status`, `git pull --ff-only` to sync docs if clean, and verify the 16-test baseline.
+2. Explain and apply static imports to reduce repetitive enum qualification; consider named starting-row constants without changing board behavior.
+3. Discuss immutable Square value and validated algebraic conversion; let the learner design and implement it, then add tests for a8, e2, h1, invalid inputs and round-trips.
+4. Preserve existing APIs/tests, verify green build, commit refactor separately from new move logic.
+
+Read the personalized mentoring handover in CHESS_ENGINE_MASTER_PLAN.md. The board milestone moved forward to Day 2, freeing Day 3 for the coordinate abstraction/refactor. Continue toward the Jan 27 target without treating dates as guarantees.
 
 ## Subsequent milestones (provisional)
 
