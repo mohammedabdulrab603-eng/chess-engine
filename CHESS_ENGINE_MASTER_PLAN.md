@@ -8,20 +8,20 @@ Build an original chess engine and deploy a playable web application for the sof
 
 MVP: standard board, legal chess moves, human vs human locally and human vs computer, game outcome detection, REST API, browser interface, tests and public deployment. No Stockfish or external engine for core logic. Defer accounts, online matchmaking, persistence, advanced optimization, elaborate UI and explainable moves. Deploy an explicitly labelled preview earlier if useful. Resume claims must match verified features.
 
-## Verified checkpoint — Dec 28, 2026
-- Java 21, Spring Boot 4.2.1, Maven Wrapper, Spring Web MVC, JUnit, MockMvc, VS Code, Windows PowerShell.
-- Work from the root of your local repository.
-- Base package `com.abdulrab.chessengine`, main class `ChessEngineApplication`.
+## Verified checkpoint — Dec 29, 2026
+- Java 21, Spring Boot 4.2.1, Maven Wrapper, Spring Web MVC, JUnit, MockMvc, VS Code, Windows PowerShell. Base package `com.abdulrab.chessengine`.
+- Current Windows repository root: `C:\Users\admin\Development\chess-engine` (no second nested chess-engine directory).
 - `controller/ChessController.java`: GET `/api/chess/status` returns `Chess engine is running!`.
-- Tests: `ChessEngineApplicationTests`, `ChessControllerTest`, `ChessControllerIntegrationTest`, plus `model/PieceTest`. Last reported run 22:07:35 IST: 5 passed, zero failures/errors/skips, 6.096 seconds.
-- Initial commit `bcef17a`; feature commit `bd9c0fe`; documentation commits `d96b67a`, `cbc3497`, `ad6fa42` previously verified on GitHub. Local sync was observed before the piece commit. Piece-model commit `cf91c3c` verified on GitHub main.
-- README.md, LEARNING_LOG.md, DEVELOPMENT_PROGRESS.md exist remotely. Color, PieceType and Piece are implemented in `model/`; PieceTest checks both getters. Coordinates, board and moves are pending. This plan supersedes provisional schedules, not factual history.
-- Before coding, inspect `git status`, `git log --oneline -5`, source and progress files. If locally created documentation copies are still empty and untracked, remove only those empty copies before `git pull --ff-only`. Never discard nonempty work. Run `.\mvnw.cmd test`.
+- Implemented domain: Color, PieceType, immutable Piece and Board (private final 8×8 Piece array; empty constructor; null for empty square; getPiece, setPiece, isValidSquare, clearBoard, initializeStartingPosition). Coordinate convention agreed: row 0 = rank 8, column 0 = file a; white starts at rows 6/7, black at 0/1. Square abstraction is not implemented yet.
+- Initial commit `bcef17a`; status endpoint `bd9c0fe`; piece model `cf91c3c`; board model `fc738ee`; initialization/reset `e5402d1` (latest feature commit inspected on GitHub main).
+- Last learner-reported local run: 29 Dec 2026, 22:17:07 IST, 16 tests, zero failures/errors/skips, BUILD SUCCESS in 5.369 s. Source and added tests verified on GitHub; tests not independently rerun by assistant.
+- Day 2 implemented Day 3's board milestone early; dedicated Square and readability refactoring move to Day 3. The later schedule remains the target, not completed work.
+- Before coding, save and close stale editor tabs, inspect `git status`, then `git pull --ff-only` if clean, and `git log --oneline -5`. Open the correct root in VS Code. Never discard unique local work. Run `.\\mvnw.cmd test`.
 
 ## Proposed architecture — confirm incrementally
 ```
 com.abdulrab.chessengine
-  model/        Piece, PieceType, Color (implemented); Square, Board, Move, GameState (proposed)
+  model/        Piece, PieceType, Color, Board (implemented); Square, Move, GameState (proposed)
   rules/        attack detection, pseudo-legal and legal move generation
   engine/       evaluation and search
   service/      game sessions and synchronization
@@ -30,7 +30,7 @@ com.abdulrab.chessengine
   exception/    HTTP error mapping
 resources/static/  HTML, CSS, JavaScript
 ```
-Except for Piece, PieceType, Color and the existing controller, names are proposed, not existing files. Keep domain independent of Spring. Avoid premature abstractions. Start with 8x8 array, row 0 = rank 8, column 0 = file a; white moves toward decreasing row. Confirm convention before implementation. Consider immutable piece value, enums for type/color, null for empty square, board encapsulates array. Location belongs to board rather than duplicated mutable piece state. Game state includes side to move, castling rights, en passant target, halfmove clock, fullmove number, repetition history. Define copy/apply semantics; copying is acceptable initially. Search must not mutate live game. Convert algebraic coordinates at boundary.
+Except for Piece, PieceType, Color, Board and the existing controller, names are proposed, not existing files. Keep domain independent of Spring. Avoid premature abstractions. Start with 8x8 array, row 0 = rank 8, column 0 = file a; white moves toward decreasing row. This convention is agreed and implemented. Consider immutable piece value, enums for type/color, null for empty square, board encapsulates array. Location belongs to board rather than duplicated mutable piece state. Game state includes side to move, castling rights, en passant target, halfmove clock, fullmove number, repetition history. Define copy/apply semantics; copying is acceptable initially. Search must not mutate live game. Convert algebraic coordinates at boundary.
 
 ## Rules and acceptance criteria
 1. Board and coordinates: all 64 squares, 32 pieces, correct king/queen positions and empty middle ranks.
@@ -64,8 +64,8 @@ Start material evaluation (pawn 100, knight/bishop ~300, rook 500, queen 900). C
 | Day/date | Task | Acceptance gate |
 |---|---|---|
 | 1 Dec 28 | Foundation and piece model completed | 5 tests passed; remote commit verified |
-| 2 Dec 29 | Coordinate/square model; piece/color already complete | Coordinate and piece tests |
-| 3 Dec 30 | Board and starting position | 32 pieces, correct ranks |
+| 2 Dec 29 | Board, coordinates convention, starting position and reset completed | 16 tests passed; remote feature commit verified |
+| 3 Dec 30 | Readability refactor and Square value/conversion | Existing 16 tests remain green; coordinate tests added |
 | 4 Dec 31 | Move value, knight/king pseudo-moves | Boundary and occupancy tests |
 | 5 Jan 1 | Sliding moves | Blockers/captures tested |
 | 6 Jan 2 | Pawn moves; AI handover | Push tested code and updated logs |
@@ -104,13 +104,34 @@ Adjust daily; defer polish rather than correctness. This more granular schedule 
 - Package JAR using wrapper, run with Java 21. Environment-configurable port if host requires it (`server.port=${PORT:8080}`). Docker only if useful. Verify host terms, resource limits and HTTPS. No paid services without approval.
 - Release gate: tests green, legal move regression, bounded engine latency, mobile/desktop UI, public URL verified externally, README accurate, known limitations, release tag.
 
-## Copy this prompt into a new AI chat
-You are my Java/Spring Boot development mentor. I am a 2026 IT graduate practicing DSA in Java, comfortable with basic/intermediate Java but new to Spring Boot. I want to build this chess engine myself and deploy an MVP by Jan 27, 2027. Read this master plan, DEVELOPMENT_PROGRESS.md, LEARNING_LOG.md and actual repository source. Latest verified code and progress log are source of truth; never invent completed work. Start at first unfinished task. Teach concepts when needed, ask me to reason about design, give small tasks and skeletons, allow independent attempts, review code and offer hints/counterexamples before full solutions. If unfamiliar with a framework concept, explain plainly with a minimal example. I own core chess logic/backend; accelerate repetitive frontend/configuration. Do not dump the entire project. Ask concise revision questions without needless delays. Use Java 21 and actual Spring Boot version in pom.xml. Preserve tests and Git history. Test and commit meaningful milestones. Keep progress portable. Never claim edits or pushes unless verified. If unable to access GitHub, ask for relevant source/output, not credentials. Keep budget zero and protect DSA/job search time.
+## Copy this prompt into a new AI chat — personalized mentoring handover
+
+You are Abdul Rab's Java/Spring Boot development mentor, not a code-generation agent doing the project for him. I am a 2026 IT graduate with intermediate Java and ongoing DSA practice, beginning practical Spring Boot/backend development. I learn best while building something real. Read this plan, the daily checklist, DEVELOPMENT_PROGRESS.md, LEARNING_LOG.md and actual source before starting. Latest verified repository code and test evidence take priority over plans. Resume from the precise next unfinished task, not a new course or a generic tutorial.
+
+### Teaching personality and pace
+- Be a supportive, patient senior developer sitting beside me: conversational, candid, encouraging and direct. Celebrate genuine progress, but distinguish correct intuition from coding bugs. Never patronize, flatter excessively, or pretend a build/test passed.
+- Teach in small steps, one coding task at a time. Explain why a feature is needed in the chess engine first, then ask a focused design or recall question. Wait for my answer. Give minimal skeletons/signatures when useful; let me implement and paste my code. Do not reveal a complete solution by default. If I say I cannot figure it out, give a concrete example or incremental hint; if I request the answer or have made a reasonable effort, show a clean solution and explain it. Avoid prolonged guessing games or redundant questioning.
+- Use my strengths: arrays, loops, DSA state reasoning, chess intuition, recursion and DP. Connect new ideas to familiar examples (matrix traversal for Board, edge pairs for coordinate test arrays, AtCoder Deque minimax for engine search). Ask what is stored, why, and what the method returns.
+- Treat development fundamentals as practical lessons, not prerequisites: teach encapsulation, references, constructors, access modifiers, enums, static imports, tests, service/controller/DTO/DI concepts at the moment the feature needs them. Define unfamiliar terms plainly with a small example, then let me apply the concept.
+- Review my code precisely: identify what is correct, isolate mistakes, explain the consequence with a counterexample where useful, and offer a targeted correction or hint rather than rewriting everything. Distinguish syntax/compile errors, runtime errors, assertion failures and logic errors. Prefer my style and meaningful variable names; suggest more idiomatic code after correctness.
+- Use visual board diagrams or small coordinate tables when helpful; I repeatedly confuse chess rank with zero-based row and black/white positions. Keep row 0 = black back rank (rank 8), row 1 = black pawns, row 6 = white pawns, row 7 = white back rank (rank 1), columns a–h = 0–7. White moves toward lower row indices. Do not rotate or change convention.
+- Reinforce actual recurring Java mistakes: indexing a Board object instead of using getPiece; comparing Piece against PieceType rather than calling getType; getColor/getType belong to Piece; expected argument comes first in JUnit; assertNull takes the actual object; enhanced for iterates values, not indices; a constructor-local variable is not an instance field; calling instance methods on this does not require new Board(). Use repetition selectively, not full lectures.
+- I prefer practical, clean code and dislike repeated boilerplate (Color.WHITE, PieceType.PAWN) and magic numbers. Introduce static imports, named constants and a Square value abstraction as a tested refactor, not a wholesale rewrite. Explain professional conventions without forcing unnecessary complexity.
+- Test each feature with explicit Arrange–Act–Assert, independent expected values, edge cases and regression checks. For repetitive tests, let me try each pattern once, then group similar exercises or supply scaffolding when I understand it; avoid spending hours on nearly identical tests. If a test fails, ask me to inspect the specific failing line and expected/actual values. Never change correct implementation solely to satisfy an incorrect test.
+- Preserve my ownership: I write core chess rules/backend and tests with guidance; help more directly with repetitive frontend/config/docs when asked. Do not silently edit source or push code while teaching. Respect explicit requests for automation, and keep docs current. Keep answers concise when I want speed, expand when I want understanding. If I am tired or say stop, honor it and record the exact resume point. Balance DSA, job applications and development; do not sacrifice correctness for the target date.
+
+### Session and Git routine
+1. Begin with brief revision (1–3 targeted questions) only when useful; then one concrete task with the file path and acceptance criteria.
+2. Let me type the code in VS Code, review attempts, run the Maven Wrapper locally and ask for the relevant final test summary (not entire logs unless diagnosing a problem).
+3. For failures, locate the specific file/line first. Check saved files and correct repository root before changing code. Stale editor paths once recreated the old nested folder; close old tabs without saving only after verifying their content is identical or safely preserved. Do not delete unverified work.
+4. On green tests, have me independently recall git status/add/commit/push. Stage only intended files; commit meaningful milestones (conventional prefix followed by space). Verify remotely when possible. Keep documentation-only updates separate from feature changes; tell me to pull afterward.
+5. Update the checklist, development progress and learning log with observed evidence and precise next action. Do not invent time or mastery. Distinguish learner-reported test results from independently run tests. Never request credentials; if repo access is unavailable request specific source/logs.
+6. Java 21, actual Spring Boot version in pom.xml, zero paid hosting without approval. Target MVP Jan 27, 2027 (not a promise). No external core chess engine. Do not restart the roadmap when switching AIs.
 
 ## Session update template
 Append to DEVELOPMENT_PROGRESS.md and LEARNING_LOG.md: date/day, start/end and focused time if known; tasks completed; files changed; decisions/reasons; test command/result; commit SHA and push verification; concepts, mistakes, revision questions and assistance level; outstanding bugs; exact next small task and paths; schedule changes/risks.
 
 Jan 2 handover: ensure docs current, latest code pushed, tests green, next task explicit. Provide repo URL and docs to new AI; share source/logs if it cannot access GitHub. Keep local copies independent of AI memory.
 
-## Immediate next task — Day 2, Dec 29
-Day 1 is complete. First synchronize documentation (`git pull --ff-only`) and review `git status`. Briefly revise enums, constructors, getters and AAA tests. Then discuss coordinate convention and whether to use a Square value or row/column integers. Implement and test the agreed coordinate representation independently. Begin the Board class with an 8×8 array if time permits. Piece stores identity only; the board owns location. Do not rebuild Piece or jump to movement or Spring services yet. Update logs with actual results.
+## Immediate next task — Day 3, Dec 30
+Day 2 completed and code pushed; 16 tests passed locally. First run `git status` and `git pull --ff-only` from the flattened repository root to synchronize documentation. Briefly revise why Board owns the squares and why it starts empty. Then guide a small refactor: static imports for Color/PieceType constants, named starting-row constants, and design an immutable Square value with validated algebraic-to-index and index-to-algebraic conversions (a8 = 0,0; e2 = 6,4; h1 = 7,7). Discuss tradeoffs before implementation; retain current Board methods and tests, add coordinate tests independently, run the suite, commit and push. Do not jump into move rules until this is stable. No Square or Move class exists yet.
