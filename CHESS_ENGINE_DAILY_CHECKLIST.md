@@ -2,7 +2,7 @@
 
 Companion to CHESS_ENGINE_MASTER_PLAN.md. Target: January 27, 2027. Dates are targets; never tick unfinished work.
 
-Day 1 foundation and piece model are complete. Day 2 piece/color tasks were completed early; coordinate work remains pending.
+Day 1 foundation and piece model are complete. Day 2 finished the board and starting-position milestone ahead of schedule; the dedicated Square abstraction and readability refactor are next.
 
 ## 1 Dec 28 — Foundation and piece model completed
 - [x] Implement planned milestone.
@@ -13,21 +13,24 @@ Day 1 foundation and piece model are complete. Day 2 piece/color tasks were comp
 
 Evidence: bd9c0fe (status endpoint), cf91c3c (piece model, remote verified); 5 tests passed 28 Dec at 22:07:35 IST. Actual completion: 28 Dec 2026.
 
-## 2 Dec 29 — Piece/color/square model
-- [x] Implement Color and PieceType enums.
-- [x] Implement immutable fields, constructor and getters in Piece.
-- [x] Write two Piece tests; 5 total tests passed and commit pushed.
-- [ ] Decide coordinate convention and implement/test Square or agreed equivalent.
-- [ ] Acceptance: Coordinate and piece tests.
-- [ ] Verify tests and commit/push milestone.
-- [ ] Update progress and learning notes.
-- [ ] **Day complete**
+## 2 Dec 29 — Board, starting position and reset (completed)
+- [x] Agree row/column coordinate convention.
+- [x] Implement encapsulated 8×8 Board, get/set and bounds checking.
+- [x] Write six Board unit tests.
+- [x] Implement clearBoard and standard 32-piece starting position.
+- [x] Verify pawns, back ranks, empty squares, clear and restart with five more tests.
+- [x] Flatten local repository directory and resolve stale editor duplicate.
+- [x] Verify tests and commit/push milestone.
+- [x] Update progress and learning notes.
+- [x] **Day complete**
 
-Evidence: Commit: ___ | Tests: ___ | Actual completion date: ___ | Next task: ___
+Evidence: fc738ee (board model), e5402d1 (initialization/reset), latest feature commit verified on GitHub. Learner-reported 16 tests passed on Dec 29 at 22:17:07 IST, 5.369 s. Actual completion: Dec 29, 2026. Next: Day 3 refactor and Square.
 
-## 3 Dec 30 — Board and starting position
-- [ ] Implement planned milestone.
-- [ ] Acceptance: 32 pieces, correct ranks.
+## 3 Dec 30 — Readability refactor and Square model
+- [ ] Synchronize documentation and verify clean working tree.
+- [ ] Discuss static imports and named starting-row constants; refactor without changing behavior.
+- [ ] Design immutable Square and validated algebraic/array coordinate conversion.
+- [ ] Add coordinate tests; retain existing 16 passing tests.
 - [ ] Verify tests and commit/push milestone.
 - [ ] Update progress and learning notes.
 - [ ] **Day complete**
