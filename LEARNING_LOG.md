@@ -107,3 +107,33 @@ Initial test run reported 3 tests, 0 failures, 0 errors and 0 skipped.
 ### Learning approach
 
 Learn the fundamentals as part of building the project. First discuss the problem, reason about the design, and implement independently. Use small hints and skeletons when necessary, review mistakes, then test and commit. Full solutions are appropriate when requested or after a meaningful attempt. Keep learning notes updated after each session.
+
+## Day 2 — 29 December 2026
+
+### Board and object model
+- `Piece[][]` stores references to Piece objects, not numbers or strings. Array elements default to null; null is an empty square. A private final array reference cannot be reassigned but its contents can change.
+- Distinguish a constructor-local variable from an instance field. Getters expose controlled access rather than the raw array. getPiece returns Piece; setPiece returns void and changes the existing Board. Calling setPiece inside Board implicitly uses this; creating a new Board would modify the wrong object.
+- Empty constructor plus separate initialization supports custom fixtures, saved positions and simulations. Board owns coordinates, Piece owns color/type.
+- Agreed indexing: row 0 = black back rank (rank 8); row 1 = black pawns; row 6 = white pawns; row 7 = white back rank (rank 1); file a = col 0. e2 = (6,4), e4 = (4,4). Chess rank = 8-row. White moves toward decreasing row.
+- Use a 1D PieceType enum array for shared back-rank order (R,N,B,Q,K,B,N,R). One loop places all 32 pieces. clearBoard removes all references before reinitialization so moved pieces cannot survive a reset.
+- Enhanced for loops supply array values, not indices. Use indexed loops when column index matters; enhanced loops are useful for coordinate pairs.
+- Static imports of enum constants and named starting-row constants were discussed to reduce repetition/confusion, not implemented. A Square abstraction was proposed to translate chess notation; next session will design and test it.
+
+### Testing and debugging
+- Six basic Board tests and five initialization/reset tests added. assertSame verifies identity; assertEquals expected-first compares matching types; getPiece().getType() or getColor() compares enum values. assertNull takes the actual object; assertTrue/assertFalse validate boundaries.
+- Test independent expected behavior: checking each square against square (0,0) could pass a board filled with the same object. Instead assertNull on every square. Expected back-rank order is separate from the implementation. Clear test initializes first; restart test simulates c2–c4, then checks restored white pawn and empty destination.
+- Read compiler errors separately from assertion failures. An unsaved Board method initially caused cannot find symbol; saving/rebuilding resolved it. Back-rank assertion expected WHITE but found BLACK (line 155); learner fixed it, then tests passed.
+- Learner remembered DSA coordinate-pair arrays for boundary tests and independently applied enhanced for loops. Needs further repetition of object vs enum type, expected-first assertions, and row/rank mapping; avoid needless repetitive tasks once concept is understood.
+
+### Git / workspace
+- Flattened nested project to `C:\Users\admin\Development\chess-engine`, keeping .git, source and docs. Stale tabs recreated an identical BoardTest.java and generated .class under old path. Compared sources with git diff --no-index before removing duplicate; reset Java language server and reopened correct files. Always save/close editors before relocating projects and inspect working tree before deletion.
+- Independently staged, committed and pushed basic Board (fc738ee) and initialization/reset (e5402d1); latest feature commit verified remotely. Feature code left as learner wrote it. Last learner-reported run Dec 29, 22:17:07 IST: 16 tests, zero failures/errors/skips, BUILD SUCCESS, 5.369 s.
+- Next: synchronize documentation, refactor static imports/named constants, then Square tests/design. See master plan for detailed teaching handover.
+
+### Brief revision prompts
+1. Why does final on an array not make its elements immutable?
+2. Why does a Board constructor create an empty board instead of a new game?
+3. What does getPiece return? What does getType return?
+4. Map a8, e2, h1 to row/col; which direction do white pawns move?
+5. Why clear before resetting? What would fail if we forgot?
+6. When do assertSame, assertEquals and assertNull differ? Why expected first?
