@@ -4,7 +4,7 @@ An original chess engine and playable chess application being developed from scr
 
 ## Current status
 
-Early development. The Spring Boot application runs, exposes a status endpoint and has an immutable chess piece model with color and type enums. Automated tests cover the endpoint and piece model. Chess rules, gameplay and the computer opponent are not implemented yet.
+Early development. The Spring Boot application runs and exposes a status endpoint. The immutable chess piece model and encapsulated 8×8 Board support retrieving, placing, removing and replacing pieces, bounds checking, clearing and standard starting-position initialization. The board starts empty until explicitly initialized. Coordinate convention: row 0 = rank 8, column 0 = file a. Square abstraction, chess rules, gameplay and the computer opponent are not implemented yet.
 
 ## Technology
 
@@ -48,14 +48,15 @@ To stop the server, press Ctrl+C.
 
 On Linux/macOS use `./mvnw test`.
 
-Five tests cover the application context, controller return value, HTTP endpoint, and piece color and type. All five passed in the latest reported local run on 28 December 2026.
+16 tests cover the application context, controller/HTTP endpoint, piece color/type, and board operations, coordinate boundaries, starting position and reset. All 16 passed in the learner's latest reported local run on 29 December 2026 (0 failures, errors or skips). Feature commit `e5402d1` verified on GitHub; not independently rerun.
 
 ## Roadmap
 
 - [x] Initialize Spring Boot project and Git repository.
 - [x] Add a status REST endpoint and automated tests.
 - [x] Model chess pieces and colors.
-- [ ] Model coordinates, board and starting position.
+- [x] Model board, row/column convention, starting position and reset.
+- [ ] Refactor readability and implement Square/algebraic coordinate conversion.
 - [ ] Implement moves, legal move validation and game rules.
 - [ ] Expose game operations through REST APIs.
 - [ ] Implement position evaluation and a basic search-based computer opponent.
