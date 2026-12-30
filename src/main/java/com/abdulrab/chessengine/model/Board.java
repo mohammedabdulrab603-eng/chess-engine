@@ -4,7 +4,7 @@ import static com.abdulrab.chessengine.model.Color.*;
 
 public class Board {
     private final Piece[][] board;
-    private static final int BOARD_SIZE = 8;
+    public static final int BOARD_SIZE = 8;
     private static final int WHITE_PAWN_ROW = 6;
     private static final int WHITE_BACK_RANK = 7;
     private static final int BLACK_PAWN_ROW = 1;
