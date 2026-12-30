@@ -74,20 +74,40 @@ mvnw.cmd
 - [x] All 16 tests passed in learner-provided Maven output; feature commits pushed/verified.
 - [x] Update documentation and AI handover.
 
-### Current checkpoint
+### Day 2 checkpoint
 - Board model commit: `fc738ee`.
 - Initialization/reset commit: `e5402d1`, verified on GitHub main.
 - Latest learner-reported test run: 29 Dec 2026, 22:17:07 IST; 16 tests, 0 failures, 0 errors, 0 skipped; BUILD SUCCESS, 5.369 s. Assistant inspected remote commit, not an independent test run.
 - Board.java and BoardTest.java added in model packages (main and test respectively). Current local root is C:\Users\admin\Development\chess-engine; no inner chess-engine folder. No Square, Move, GameState, or chess rule logic yet.
 - Session duration not measured. Learner independently wrote core Board logic/test attempts, corrected issues with targeted hints and resolved failing back-rank assertion; Git workflow performed independently.
 
-## Day 3 — next session, Dec 30
-1. Save/close stale tabs if any; run `git status`, `git pull --ff-only` to sync docs if clean, and verify the 16-test baseline.
-2. Explain and apply static imports to reduce repetitive enum qualification; consider named starting-row constants without changing board behavior.
-3. Discuss immutable Square value and validated algebraic conversion; let the learner design and implement it, then add tests for a8, e2, h1, invalid inputs and round-trips.
-4. Preserve existing APIs/tests, verify green build, commit refactor separately from new move logic.
+## Day 3 — session completed, 30 December 2026
 
-Read the personalized mentoring handover in CHESS_ENGINE_MASTER_PLAN.md. The board milestone moved forward to Day 2, freeing Day 3 for the coordinate abstraction/refactor. Continue toward the Jan 27 target without treating dates as guarantees.
+- [x] Verify 16-test baseline; refactor Board with static enum imports and named constants.
+- [x] Share public static final BOARD_SIZE with Square; keep mutable board storage private.
+- [x] Implement Square with private final row/col, constructor guard clause and getters.
+- [x] Implement toAlgebraic() and static factory fromAlgebraic(); validate null, length and coordinate bounds.
+- [x] Write five Square tests: getters, invalid coordinates, six conversions in each direction, nine invalid notation inputs.
+- [x] Learn exception testing through try-catch/fail, anonymous Executable implementation and lambda assertThrows; independently recall lambda in final test.
+- [x] Verify 21 passing tests and push source; Square and SquareTest inspected on GitHub main.
+- [ ] Implement equals() and hashCode(), equality tests and Board integration (deferred to Day 4).
+
+### Latest verified checkpoint
+- Evening session: 18:32–21:10:49 IST (approximately 2 h 39 min elapsed, not measured active coding time).
+- Learner-provided Maven output: 30 Dec 2026, 21:10:49 IST; 21 tests, 0 failures, 0 errors, 0 skipped; BUILD SUCCESS in 5.257 s. Earlier intermediate run: 18 tests at 20:34:46 IST.
+- Remote Square.java and SquareTest.java verified; no independent Maven execution by assistant.
+- Concepts: constructor vs method, parameterless getters, final vs access modifiers, guard clauses, char arithmetic, string concatenation and returned values, static factory methods, short-circuit null checks, AAA, exception testing, anonymous classes vs functional interfaces, lambda expressions, selective staging vs git add .
+- Minor cleanup still pending: typo in Square exception messages, unused fail/Executable imports in SquareTest, rename invalidCoordinatesTest (notation cases) to invalidNotationTest. No source edits made by assistant.
+- No Move model or chess move generation yet. Accelerated stretch targets deferred; prioritize understanding and verified behavior.
+
+## Day 4 — next session, 31 December 2026
+
+1. Sync documentation with git pull --ff-only if working tree is clean; verify 21-test baseline.
+2. Resume exact unanswered question: for two distinct Square objects representing e2, predict s1 == s2 and s1.equals(s2) before overriding equality.
+3. Teach and implement equals()/hashCode() with consistent value semantics; test equal and unequal coordinates, null/type handling and hash consistency.
+4. Integrate Square with Board while preserving existing APIs/tests; address minor cleanup.
+5. Create Move model and begin knight/king pseudo-legal moves if time permits. Sliding moves remain stretch work.
+6. Run tests, commit/push meaningful changes and update progress. Follow personalized mentoring handover in CHESS_ENGINE_MASTER_PLAN.md.
 
 ## Subsequent milestones (provisional)
 
